@@ -60,6 +60,34 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opa
 @media(max-width:700px){.sofia-portal-trigger{height:250px}.sofia-immersive{padding:64px 14px 24px}.sofia-immersive-image{max-width:90vw;max-height:65vh}.sofia-immersive:before{width:110vw;height:110vw}.sofia-immersive:after{width:140vw;height:140vw}}
 @media(prefers-reduced-motion:reduce){.sofia-immersive[open],.sofia-immersive:before,.sofia-immersive:after,.sofia-immersive-image{animation:none!important;transition:none!important}}
 
+
+/* EXPERIENCIA INTERACTIVA +18 */
+.sofia-age-gate{position:fixed;inset:0;z-index:1000;background:#090909;color:#fff;display:grid;place-items:center;padding:24px}
+.sofia-age-card{width:min(480px,100%);border:2px solid var(--pink);padding:28px;background:#111;box-shadow:8px 8px var(--pink);text-align:center}
+.sofia-age-card h2{font:900 44px/.9 'Barlow Condensed',Impact,sans-serif;margin:0 0 14px}
+.sofia-age-card p{font:13px/1.6 'DM Mono',monospace;color:#ddd}
+.sofia-age-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.sofia-age-actions button,.wardrobe-item,.coin-action{border:2px solid #111;background:var(--pink);color:#090909;padding:11px 14px;font:900 15px 'Barlow Condensed',Impact,sans-serif;cursor:pointer}
+.sofia-age-actions button.secondary{background:#222;color:#fff;border-color:#fff}
+.sofia-game{width:min(980px,100%);max-height:92vh;overflow:auto;position:relative;z-index:2;background:#f1f0ed;color:#090909;border:2px solid var(--pink);padding:clamp(14px,3vw,28px);box-shadow:8px 8px var(--pink)}
+.sofia-game-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #111;padding-bottom:12px}
+.sofia-game-head h3{font:900 clamp(28px,5vw,48px)/.9 'Barlow Condensed',Impact,sans-serif;margin:0}
+.sofia-wallet{font:12px 'DM Mono',monospace;background:#090909;color:#fff;padding:10px 12px;white-space:nowrap}
+.sofia-game-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.sofia-avatar-stage{min-height:340px;background:radial-gradient(circle at 50% 35%,#552039,#090909 70%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:2px solid #111}
+.sofia-avatar-stage img{height:320px;max-width:90%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 8px 18px #000)}
+.sofia-look-tag{position:absolute;z-index:2;bottom:12px;left:12px;background:var(--pink);padding:8px 10px;font:900 16px 'Barlow Condensed',Impact,sans-serif}
+.sofia-wardrobe h4{font:900 25px 'Barlow Condensed',Impact,sans-serif;margin:0 0 8px}
+.sofia-wardrobe p{font:11px/1.5 'DM Mono',monospace;color:#555}
+.sofia-wardrobe-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wardrobe-item{background:#fff;text-align:left;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}
+.wardrobe-item[aria-pressed=true]{background:var(--pink);box-shadow:3px 3px #111}
+.wardrobe-item.locked{background:#ddd;color:#555;border-color:#999}
+.sofia-game-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;border-top:1px solid #aaa;padding-top:12px;font:10px 'DM Mono',monospace}
+.coin-action{background:#090909;color:#fff}
+.sofia-immersive-close{position:fixed}
+@media(max-width:650px){.sofia-game-grid{grid-template-columns:1fr}.sofia-avatar-stage{min-height:290px}.sofia-avatar-stage img{height:275px}.sofia-game-head{align-items:flex-start;flex-direction:column}.sofia-wallet{white-space:normal}}
+
 </style>
 </head>
 <body>
@@ -82,22 +110,64 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opa
 </main>
 </div>
 
+<div class="sofia-age-gate" id="sofiaAgeGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+ <div class="sofia-age-card"><span class="eyebrow">ACCESO RESTRINGIDO</span><h2 id="ageTitle">EXPERIENCIA +18</h2><p>Este espacio está destinado exclusivamente a personas adultas. El acceso es una declaración de mayoría de edad; no constituye una verificación legal de identidad.</p><div class="sofia-age-actions"><button type="button" id="ageConfirm">SOY MAYOR DE 18</button><button type="button" class="secondary" id="ageExit">SALIR</button></div></div>
+</div>
 <dialog class="sofia-immersive" id="sofiaImmersive" aria-label="Experiencia inmersiva de Sofía">
  <button class="sofia-immersive-close" id="sofiaPortalClose" type="button" aria-label="Cerrar experiencia">CERRAR ✕</button>
- <div class="sofia-immersive-inner">
-  <span class="sofia-immersive-kicker">SYSCOM · SOF/IA BARTHES</span>
-  <img class="sofia-immersive-image" src="/sofia/sofia_retrato_transparente.png" alt="Retrato de Sofía">
-  <h2 class="sofia-immersive-title">ENTRA EN MI MUNDO</h2>
-  <p class="sofia-immersive-subtitle">IMAGEN · IDENTIDAD · INTELIGENCIA ARTIFICIAL</p>
+ <div class="sofia-game">
+  <div class="sofia-game-head"><h3>ENTRA EN MI MUNDO</h3><div class="sofia-wallet">MONEDERO: <strong id="sofiaCoins">0</strong> ✦</div></div>
+  <div class="sofia-game-grid">
+   <div class="sofia-avatar-stage" id="avatarStage"><img src="/sofia/sofia_retrato_transparente.png" alt="Sofía, personaje adulto"><span class="sofia-look-tag" id="lookTag">LOOK: ORIGINAL</span></div>
+   <div class="sofia-wardrobe"><h4>EL VESTIDOR</h4><p>Elegí un estilo para Sofía. Los looks bloqueados se habilitan con monedas del juego.</p><div class="sofia-wardrobe-list" id="wardrobeList">
+    <button class="wardrobe-item" type="button" data-look="Noir" data-cost="0" aria-pressed="true">NOIR <span>GRATIS</span></button>
+    <button class="wardrobe-item" type="button" data-look="Académica" data-cost="0" aria-pressed="false">ACADÉMICA <span>GRATIS</span></button>
+    <button class="wardrobe-item locked" type="button" data-look="Noche rosa" data-cost="30" aria-pressed="false">NOCHE ROSA <span>30 ✦</span></button>
+    <button class="wardrobe-item locked" type="button" data-look=" after hours" data-cost="60" aria-pressed="false">AFTER HOURS <span>60 ✦</span></button>
+    <button class="wardrobe-item locked" type="button" data-look="Editorial" data-cost="90" aria-pressed="false">EDITORIAL <span>90 ✦</span></button>
+    <button class="wardrobe-item locked" type="button" data-look="VIP" data-cost="150" aria-pressed="false">VIP <span>150 ✦</span></button>
+   </div><p id="wardrobeMessage" aria-live="polite">Tu primer acceso suma 20 monedas de bienvenida.</p></div>
+  </div>
+  <div class="sofia-game-foot"><span>Las monedas de esta versión son puntos de prueba, no tienen valor monetario.</span><button class="coin-action" type="button" id="dailyCoins">BONO DIARIO +5 ✦</button></div>
  </div>
 </dialog>
 
 <script>
 const portal=document.getElementById('sofiaImmersive');
-document.getElementById('sofiaPortalOpen').addEventListener('click',()=>{portal.showModal();document.body.style.overflow='hidden';});
+const ageGate=document.getElementById('sofiaAgeGate');
+const ageAccepted=sessionStorage.getItem('sofiaAdultAccess')==='yes';
+if(ageAccepted)ageGate.hidden=true;
+document.getElementById('ageConfirm').addEventListener('click',()=>{sessionStorage.setItem('sofiaAdultAccess','yes');ageGate.hidden=true;});
+document.getElementById('ageExit').addEventListener('click',()=>{location.href='/';});
+const coinsKey='sofiaDemoCoins', welcomeKey='sofiaDemoWelcome', dailyKey='sofiaDemoDaily';
+let coins=Number(localStorage.getItem(coinsKey)||0);
+if(!localStorage.getItem(welcomeKey)){coins+=20;localStorage.setItem(welcomeKey,'yes');localStorage.setItem(coinsKey,String(coins));}
+const coinDisplay=document.getElementById('sofiaCoins');
+const wardrobeMessage=document.getElementById('wardrobeMessage');
+function renderCoins(){coinDisplay.textContent=String(coins);localStorage.setItem(coinsKey,String(coins));}
+renderCoins();
+document.getElementById('sofiaPortalOpen').addEventListener('click',()=>{if(sessionStorage.getItem('sofiaAdultAccess')!=='yes'){ageGate.hidden=false;return;}portal.showModal();document.body.style.overflow='hidden';});
 document.getElementById('sofiaPortalClose').addEventListener('click',()=>portal.close());
 portal.addEventListener('click',event=>{if(event.target===portal)portal.close();});
 portal.addEventListener('close',()=>{document.body.style.overflow='';document.getElementById('sofiaPortalOpen').focus();});
+document.getElementById('dailyCoins').addEventListener('click',()=>{
+ const today=new Date().toISOString().slice(0,10);
+ if(localStorage.getItem(dailyKey)===today){wardrobeMessage.textContent='El bono diario ya fue reclamado. Volvé mañana.';return;}
+ coins+=5;localStorage.setItem(dailyKey,today);renderCoins();wardrobeMessage.textContent='¡Listo! Sumaste 5 monedas de prueba.';
+});
+document.querySelectorAll('.wardrobe-item').forEach(button=>button.addEventListener('click',()=>{
+ const cost=Number(button.dataset.cost),look=button.dataset.look.trim();
+ if(button.getAttribute('aria-pressed')==='true')return;
+ if(cost>0 && !button.classList.contains('unlocked')){
+  if(coins<cost){wardrobeMessage.textContent='Te faltan '+(cost-coins)+' monedas para desbloquear este look.';return;}
+  coins-=cost;button.classList.remove('locked');button.classList.add('unlocked');button.querySelector('span').textContent='DESBLOQUEADO';renderCoins();
+ }
+ document.querySelectorAll('.wardrobe-item').forEach(item=>item.setAttribute('aria-pressed','false'));
+ button.setAttribute('aria-pressed','true');
+ document.getElementById('lookTag').textContent='LOOK: '+look.toUpperCase();
+ document.getElementById('avatarStage').dataset.look=look.toLowerCase().replaceAll(' ','-');
+ wardrobeMessage.textContent='Look seleccionado: '+look+'.';
+}));
 const sofiaForm=document.getElementById("sofiaForm");
 const input=document.getElementById("sofiaInput");
 const messages=document.getElementById("sofiaMessages");
