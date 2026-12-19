@@ -36,74 +36,12 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opa
 .disclaimer{padding:0 14px 14px;font:10px/1.4 'DM Mono',monospace;color:#666}
 @media(max-width:700px){.topline{height:78px}.sofia-shell{grid-template-columns:1fr}.sofia-manifesto{min-height:230px}.sofia-chat{min-height:470px}.section-title{align-items:center;gap:12px}.section-title span{text-align:right}}
 
-/* SOFIA IMMERSIVE PORTRAIT */
-.sofia-portal-trigger{display:block;position:relative;width:100%;max-width:360px;height:320px;margin:0 auto 12px;padding:0;border:0;background:transparent;cursor:pointer;isolation:isolate}
-.sofia-portal-trigger:after{content:"TOCÁ PARA ENTRAR";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:9px 13px;background:var(--pink);color:#090909;border:2px solid #fff;box-shadow:4px 4px #090909;font:900 14px 'Barlow Condensed',Impact,sans-serif;letter-spacing:.08em;white-space:nowrap;transition:transform .2s}
-.sofia-portal-trigger:hover:after,.sofia-portal-trigger:focus-visible:after{transform:translate(-50%,-5px)}
-.sofia-portal-trigger .sofia-profile{height:100%;width:100%;margin:0;transition:transform .45s ease,filter .45s ease;filter:drop-shadow(0 0 0 rgba(255,7,92,0))}
-.sofia-portal-trigger:hover .sofia-profile{transform:scale(1.035);filter:drop-shadow(0 0 18px rgba(255,7,92,.55))}
-.sofia-portal-trigger:focus-visible{outline:3px solid var(--pink);outline-offset:5px}
-.sofia-immersive{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:clamp(18px,4vw,42px);border:0;background:radial-gradient(ellipse at 50% 42%,#351020 0%,#10060c 48%,#030303 100%);color:#fff;overflow:hidden}
-.sofia-immersive[open]{display:grid;place-items:center;animation:sofiaFadeIn .45s ease both}
-.sofia-immersive::backdrop{background:#000}
-.sofia-immersive:before,.sofia-immersive:after{content:"";position:absolute;width:65vw;height:65vw;border:1px solid rgba(255,7,92,.28);border-radius:50%;pointer-events:none;animation:sofiaOrbit 18s linear infinite}
-.sofia-immersive:after{width:85vw;height:85vw;border-style:dashed;animation-direction:reverse;animation-duration:30s}
-.sofia-immersive-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;max-height:100%;width:min(680px,100%)}
-.sofia-immersive-image{display:block;max-width:min(72vw,520px);max-height:72vh;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 0 24px rgba(255,7,92,.42));animation:sofiaFloat 5s ease-in-out infinite}
-.sofia-immersive-kicker{font:11px 'DM Mono',monospace;letter-spacing:.22em;color:var(--pink);text-transform:uppercase}
-.sofia-immersive-title{margin:0;font:900 clamp(36px,8vw,76px)/.85 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
-.sofia-immersive-subtitle{margin:0;color:#d7cbd0;font:11px 'DM Mono',monospace;letter-spacing:.12em}
-.sofia-immersive-close{position:absolute;z-index:3;top:18px;right:18px;border:2px solid #fff;background:var(--pink);color:#090909;padding:10px 15px;font:900 16px 'Barlow Condensed',Impact,sans-serif;cursor:pointer;box-shadow:4px 4px #fff}
-@keyframes sofiaFadeIn{from{opacity:0}to{opacity:1}}
-@keyframes sofiaFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.015)}}
-@keyframes sofiaOrbit{to{transform:rotate(360deg)}}
-@media(max-width:700px){.sofia-portal-trigger{height:250px}.sofia-immersive{padding:64px 14px 24px}.sofia-immersive-image{max-width:90vw;max-height:65vh}.sofia-immersive:before{width:110vw;height:110vw}.sofia-immersive:after{width:140vw;height:140vw}}
-@media(prefers-reduced-motion:reduce){.sofia-immersive[open],.sofia-immersive:before,.sofia-immersive:after,.sofia-immersive-image{animation:none!important;transition:none!important}}
-
-
-/* EXPERIENCIA INTERACTIVA +18 */
-.sofia-age-gate[hidden]{display:none!important}
-.sofia-age-gate{position:fixed;inset:0;z-index:1000;background:#090909;color:#fff;display:grid;place-items:center;padding:24px}
-.sofia-age-card{width:min(480px,100%);border:2px solid var(--pink);padding:28px;background:#111;box-shadow:8px 8px var(--pink);text-align:center}
-.sofia-age-card h2{font:900 44px/.9 'Barlow Condensed',Impact,sans-serif;margin:0 0 14px}
-.sofia-age-card p{font:13px/1.6 'DM Mono',monospace;color:#ddd}
-.sofia-age-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.sofia-age-actions button,.wardrobe-item,.coin-action{border:2px solid #111;background:var(--pink);color:#090909;padding:11px 14px;font:900 15px 'Barlow Condensed',Impact,sans-serif;cursor:pointer}
-.sofia-age-actions button.secondary{background:#222;color:#fff;border-color:#fff}
-.sofia-game{width:min(980px,100%);max-height:92vh;overflow:auto;position:relative;z-index:2;background:#f1f0ed;color:#090909;border:2px solid var(--pink);padding:clamp(14px,3vw,28px);box-shadow:8px 8px var(--pink)}
-.sofia-game-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #111;padding-bottom:12px}
-.sofia-game-head h3{font:900 clamp(28px,5vw,48px)/.9 'Barlow Condensed',Impact,sans-serif;margin:0}
-.sofia-wallet{font:12px 'DM Mono',monospace;background:#090909;color:#fff;padding:10px 12px;white-space:nowrap}
-.sofia-game-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
-.sofia-avatar-stage{min-height:340px;background:radial-gradient(circle at 50% 35%,#552039,#090909 70%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:2px solid #111}
-.sofia-avatar-stage img{height:320px;max-width:90%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 8px 18px #000)}
-.sofia-look-tag{position:absolute;z-index:2;bottom:12px;left:12px;background:var(--pink);padding:8px 10px;font:900 16px 'Barlow Condensed',Impact,sans-serif}
-.sofia-wardrobe h4{font:900 25px 'Barlow Condensed',Impact,sans-serif;margin:0 0 8px}
-.sofia-wardrobe p{font:11px/1.5 'DM Mono',monospace;color:#555}
-.sofia-wardrobe-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.wardrobe-item{background:#fff;text-align:left;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}
-.wardrobe-item[aria-pressed=true]{background:var(--pink);box-shadow:3px 3px #111}
-.wardrobe-item.locked{background:#ddd;color:#555;border-color:#999}
-.sofia-game-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;border-top:1px solid #aaa;padding-top:12px;font:10px 'DM Mono',monospace}
-.coin-action{background:#090909;color:#fff}
-.sofia-immersive-close{position:fixed}
-@media(max-width:650px){.sofia-game-grid{grid-template-columns:1fr}.sofia-avatar-stage{min-height:290px}.sofia-avatar-stage img{height:275px}.sofia-game-head{align-items:flex-start;flex-direction:column}.sofia-wallet{white-space:normal}}
-
-
 /* CONTRASTE: textos claros sobre superficies oscuras */
 .sofia-manifesto,.sofia-manifesto p,.sofia-manifesto h2,.sofia-manifesto .eyebrow{color:#fff!important}
 .sofia-age-card,.sofia-age-card h2,.sofia-age-card p,.sofia-age-card .eyebrow{color:#fff!important}
 .sofia-immersive,.sofia-immersive .sofia-immersive-kicker,.sofia-immersive .sofia-immersive-title,.sofia-immersive .sofia-immersive-subtitle{color:#fff!important}
 .sofia-immersive .sofia-game{color:#090909!important}
 
-/* ACCESO GRATUITO: sin monedero ni bloqueos */
-.sofia-free-label{font:11px 'DM Mono',monospace;color:#a00039;letter-spacing:.08em;text-align:right}
-.sofia-wardrobe .wardrobe-item,
-.sofia-wardrobe .wardrobe-item.locked,
-.sofia-wardrobe .wardrobe-item.unlocked{background:#fff!important;color:#090909!important;border-color:#111!important}
-.sofia-wardrobe .wardrobe-item[aria-pressed=true]{background:var(--pink)!important;box-shadow:3px 3px #111}
-.sofia-wardrobe .wardrobe-item span{color:#090909!important;font:10px 'DM Mono',monospace}
-.sofia-game-foot{color:#333}
 </style>
 </head>
 <body>
@@ -113,7 +51,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opa
 <div class="section-title"><h1>SOF/IA BARTHES</h1><span>SOFÍA VILLANUEVA · IA</span></div>
 <div class="sofia-shell">
 <section class="sofia-manifesto">
-<button class="sofia-portal-trigger" id="sofiaPortalOpen" type="button" aria-label="Abrir experiencia inmersiva de Sofía"><img class="sofia-profile" src="/sofia/sofia_retrato_transparente.png" alt="Retrato de Sofía, mitad humana y mitad robot"><span class="sr-only">Tocá para entrar</span></button>
+<img class="sofia-profile" src="/sofia/sofia_retrato_transparente.png" alt="Retrato de Sofía, mitad humana y mitad robot">
 <p>Soy curiosa, intensa, un poco ansiosa y bastante difícil de impresionar. <strong>La universidad pública, la imaginación y la libertad de discutir</strong> no se negocian. Lo demás… podemos conversarlo acá o en la cama con un libro de Roland Barthes.</p>
 </section>
 <section class="sofia-chat">
@@ -126,51 +64,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opa
 </main>
 </div>
 
-<div class="sofia-age-gate" id="sofiaAgeGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
- <div class="sofia-age-card"><span class="eyebrow">ACCESO RESTRINGIDO</span><h2 id="ageTitle">EXPERIENCIA +18</h2><p>Este espacio está destinado exclusivamente a personas adultas. El acceso es una declaración de mayoría de edad; no constituye una verificación legal de identidad.</p><div class="sofia-age-actions"><button type="button" id="ageConfirm">SOY MAYOR DE 18</button><button type="button" class="secondary" id="ageExit">SALIR</button></div></div>
-</div>
-<dialog class="sofia-immersive" id="sofiaImmersive" aria-label="Experiencia inmersiva de Sofía">
- <button class="sofia-immersive-close" id="sofiaPortalClose" type="button" aria-label="Cerrar experiencia">CERRAR ✕</button>
- <div class="sofia-game">
-  <div class="sofia-game-head"><h3>ENTRA EN MI MUNDO</h3><span class="sofia-free-label">ACCESO LIBRE · TODOS LOS LOOKS GRATIS</span></div>
-  <div class="sofia-game-grid">
-   <div class="sofia-avatar-stage" id="avatarStage"><img src="/sofia/sofia_retrato_transparente.png" alt="Sofía, personaje adulto"><span class="sofia-look-tag" id="lookTag">LOOK: ORIGINAL</span></div>
-   <div class="sofia-wardrobe"><h4>EL VESTIDOR</h4><p>Elegí cualquier estilo para Sofía. Todos los looks están disponibles sin monedas ni pagos.</p><div class="sofia-wardrobe-list" id="wardrobeList">
-    <button class="wardrobe-item" type="button" data-look="Noir" data-cost="0" aria-pressed="true">NOIR <span>GRATIS</span></button>
-    <button class="wardrobe-item" type="button" data-look="Académica" data-cost="0" aria-pressed="false">ACADÉMICA <span>GRATIS</span></button>
-    <button class="wardrobe-item" type="button" data-look="Noche rosa" data-cost="0" aria-pressed="false">NOCHE ROSA <span>GRATIS</span></button>
-    <button class="wardrobe-item" type="button" data-look="After hours" data-cost="0" aria-pressed="false">AFTER HOURS <span>GRATIS</span></button>
-    <button class="wardrobe-item" type="button" data-look="Editorial" data-cost="0" aria-pressed="false">EDITORIAL <span>GRATIS</span></button>
-    <button class="wardrobe-item" type="button" data-look="VIP" data-cost="0" aria-pressed="false">VIP <span>GRATIS</span></button>
-   </div><p id="wardrobeMessage" aria-live="polite">Todos los estilos están habilitados gratuitamente.</p></div>
-  </div>
-  <div class="sofia-game-foot"><span>Acceso gratuito. No necesitás monedas, créditos ni compras para usar el vestidor.</span></div>
- </div>
-</dialog>
+
 
 <script>
-const portal=document.getElementById('sofiaImmersive');
-const ageGate=document.getElementById('sofiaAgeGate');
-const ageAccepted=sessionStorage.getItem('sofiaAdultAccess')==='yes';
-if(ageAccepted)ageGate.hidden=true;
-document.getElementById('ageConfirm').addEventListener('click',()=>{sessionStorage.setItem('sofiaAdultAccess','yes');ageGate.hidden=true;});
-document.getElementById('ageExit').addEventListener('click',()=>{location.href='/';});
-const wardrobeMessage=document.getElementById('wardrobeMessage');
-document.getElementById('sofiaPortalOpen').addEventListener('click',()=>{
- if(sessionStorage.getItem('sofiaAdultAccess')!=='yes'){ageGate.hidden=false;return;}
- portal.showModal();document.body.style.overflow='hidden';
-});
-document.getElementById('sofiaPortalClose').addEventListener('click',()=>portal.close());
-portal.addEventListener('click',event=>{if(event.target===portal)portal.close();});
-portal.addEventListener('close',()=>{document.body.style.overflow='';document.getElementById('sofiaPortalOpen').focus();});
-document.querySelectorAll('.wardrobe-item').forEach(button=>button.addEventListener('click',()=>{
- const look=button.dataset.look.trim();
- document.querySelectorAll('.wardrobe-item').forEach(item=>item.setAttribute('aria-pressed','false'));
- button.setAttribute('aria-pressed','true');
- document.getElementById('lookTag').textContent='LOOK: '+look.toUpperCase();
- document.getElementById('avatarStage').dataset.look=look.toLowerCase().replaceAll(' ','-');
- wardrobeMessage.textContent='Look seleccionado: '+look+'. Acceso gratuito.';
-}));
 const sofiaForm=document.getElementById("sofiaForm");
 const input=document.getElementById("sofiaInput");
 const messages=document.getElementById("sofiaMessages");
