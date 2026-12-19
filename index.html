@@ -249,17 +249,75 @@ background-repeat:no-repeat;background-position:right 3% top 14%,left 2% bottom 
 @media(max-width:700px){body:after{background-size:125px 100px,110px 88px;opacity:.65}}
 
 
-/* LEGIBILIDAD: encabezados del catálogo sobre el fondo oscuro */
-.catalog > .section-title h2,
-.catalog > .section-title span,
-.catalog-group > .section-title h2,
-.catalog-group > .section-title span {
+
+
+/* CONTRASTE FINAL SYSCOM: todos los encabezados y textos secundarios sobre fondos oscuros */
+#catalog .section-title h2,
+#catalog .section-title span,
+.catalog .section-title h2,
+.catalog .section-title span,
+.poster-section .section-title h2,
+.poster-section .section-title span,
+.nova-section .nova-heading,
+.nova-section .nova-heading > span,
+.nova-section .nova-heading h2,
+.intro .handle,
+.pay-area .section-title h2,
+.pay-area .section-title span,
+footer,
+footer h2,
+footer .footer-top,
+footer .footer-note,
+footer .real-name,
+footer .pay-joke,
+footer .social-card,
+footer .social-card h3,
+footer .temu-caption {
   color: #fff !important;
 }
-.catalog > .section-title,
-.catalog-group > .section-title {
+#catalog .section-title,
+.catalog .section-title,
+.poster-section .section-title,
+.pay-area .section-title {
   border-top-color: #ff075c !important;
 }
+#catalog .catalog-group .section-title h2,
+#catalog .catalog-group .section-title span {
+  color: #fff !important;
+}
+#catalog .catalog-group .section-title h2 {
+  text-shadow: 0 1px 2px rgba(0,0,0,.7);
+}
+.catalog .card,
+.catalog .card h3,
+.catalog .card p,
+.catalog .card .small,
+.tools .panel,
+.tools .panel h2,
+.tools .panel .sub,
+.tools .field label,
+.poster-caption,
+.nova-note,
+.nova-note strong,
+.nova-note .nova-number,
+.nova-note .nova-read {
+  color: #fff !important;
+}
+.catalog .price,
+.catalog .price.local,
+.catalog .price.int {
+  color: #080808 !important;
+}
+.catalog .price.int {
+  background: #ff075c !important;
+}
+.footer-top .buy,
+.pay-area .pay-link,
+.pay-area .contact-link,
+.friday-form button {
+  color: #080808 !important;
+}
+
 </style>
 </head>
 <body>
