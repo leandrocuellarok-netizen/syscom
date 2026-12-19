@@ -130,21 +130,6 @@ footer h2 span{color:var(--pink)}
 .social-logo-marquee{width:100%;overflow:hidden;margin-top:18px;padding:12px 0;background:#090909;border-top:2px solid #ff075c;border-bottom:2px solid #ff075c;box-shadow:0 0 0 2px #090909,0 0 18px rgba(255,7,92,.28)}.social-logo-track{display:flex;align-items:center;gap:54px;width:max-content;animation:social-logo-scroll 24s linear infinite}.social-logo-item{display:flex;align-items:center;gap:10px;flex-shrink:0;color:#ff075c;font:900 19px 'Barlow Condensed',Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-shadow:2px 2px 0 #5b0025}.social-logo-item svg{width:28px;height:28px;fill:none;stroke:#ff075c;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(2px 2px 0 #5b0025)}.social-logo-item .brand-glyph{font:900 32px Arial,sans-serif;line-height:1;color:#ff075c}.social-logo-item .hostinger-mark{font:900 27px Arial,sans-serif;letter-spacing:-.12em}.social-logo-track:hover{animation-play-state:paused}@keyframes social-logo-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.social-logo-track{animation:none;flex-wrap:wrap;justify-content:center;width:100%;gap:22px}}
 .catalog-group.sofia-conversation .section-title h2{font-size:clamp(24px,4vw,42px);line-height:1.02;max-width:920px;text-transform:none;letter-spacing:0}.catalog-group.sofia-conversation .section-title{align-items:center;gap:18px}
 /* SOL / identidad punk diferenciada: lima eléctrico + azul, misma familia SYSCOM */
-.sol-group{--sol-lime:#c6ff00;--sol-blue:#00d9ff;margin:0 0 64px;padding:24px 18px 28px;background:#090909;color:#fff;border:3px solid var(--sol-lime);box-shadow:9px 9px 0 var(--sol-blue);position:relative;isolation:isolate}
-.sol-group:before{content:"SOL / OTRA FRECUENCIA";position:absolute;top:-13px;right:18px;padding:5px 10px;background:var(--sol-lime);color:#090909;border:2px solid #090909;font:900 12px "DM Mono",monospace;letter-spacing:.08em;transform:rotate(2deg)}
-.sol-group .section-title{border-top:2px solid var(--sol-lime);padding-top:16px}
-.sol-group .section-title h2{color:var(--sol-lime);text-shadow:3px 3px 0 #005d70}
-.sol-group .section-title span{color:var(--sol-blue)}
-.sol-group .card{background:#151515;color:#fff;border:1px solid var(--sol-lime);box-shadow:5px 5px 0 var(--sol-blue)}
-.sol-group .card h3{color:var(--sol-lime)}
-.sol-group .card p{color:#e4e4e4}
-.sol-group .price{background:var(--sol-lime);color:#090909;font-weight:700}
-.sol-group .small{color:#b9eaff}
-.sol-group .pending-card{border-style:dashed;border-color:var(--sol-blue)}
-.sol-group .pending-card .price{background:var(--sol-blue);color:#090909}
-.sol-group .sol-manifesto{font:900 clamp(24px,4vw,42px)/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;max-width:760px;margin:4px 0 22px;color:#fff}
-.sol-group .sol-manifesto em{font-style:normal;color:var(--sol-lime)}
-@media(max-width:700px){.sol-group{padding:22px 12px 20px;box-shadow:6px 6px 0 var(--sol-blue)}.sol-group:before{right:10px;font-size:10px}}
 
 /* Punk jukebox */
 .jukebox-fab{position:fixed;right:22px;bottom:22px;z-index:30;border:3px solid #090909;background:var(--pink);color:#090909;padding:12px 16px;font:900 23px/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;box-shadow:6px 6px 0 #090909;transform:rotate(-3deg);cursor:pointer}
@@ -226,11 +211,6 @@ body:after{display:none!important}
 .friday-form button{background:#171017!important;color:#fff!important;box-shadow:4px 4px 0 #fff!important}
 .social-card{background:#fff!important;color:#171017!important;border-color:#e78bb0!important}
 .social-card h3{color:#171017!important}
-.sol-group{background:#fff0f5!important;color:#171017!important;border:2px solid #e78bb0!important;box-shadow:5px 5px 0 #f7b7d0!important}
-.sol-group:before{background:#f7b7d0!important;color:#171017!important;border-color:#e78bb0!important}
-.sol-group .section-title{border-color:#e78bb0!important}
-.sol-group .section-title h2,.sol-group .section-title span{color:#171017!important}
-.sol-group .card{background:#fff!important;color:#171017!important;border-color:#e78bb0!important;box-shadow:3px 3px 0 #f7b7d0!important}
 .jukebox-panel{background:#fff0f5!important;color:#171017!important;border-color:#e78bb0!important}
 .jukebox-head{background:#f7b7d0!important;color:#171017!important;border-color:#e78bb0!important}
 .jukebox-close{background:#171017!important;color:#fff!important}
@@ -467,13 +447,6 @@ const services=[
 {group:"¿Terminamos de organizar las publicaciones de tu negocio? Después podemos charlar un rato. No todo tiene que ser trabajo.",name:"Videollamada de 15 minutos",description:"Lo mejor para relajar después de una larga jornada de trabajo."},
 {group:"¿Terminamos de organizar las publicaciones de tu negocio? Después podemos charlar un rato. No todo tiene que ser trabajo.",name:"RELATO ERÓTICO ESPECIAL O FANTASÍAS PARA PENSAR JUNTOS",description:"30 minutos de relajación y erotismo literario, acompañados de fotos y videos míos."},
 {group:"¿Terminamos de organizar las publicaciones de tu negocio? Después podemos charlar un rato. No todo tiene que ser trabajo.",name:"Escuchar hasta dormir",description:"Te acompaño por llamada con una lectura literaria tranquila, elegida previamente, para que puedas relajarte y descansar en paz."},
-{group:"SOLANGE “SOL” MARTÍN · PERFIL EN PREPARACIÓN",kind:"pending",name:"Acompañamiento de estudio · 1 hora y 15 minutos",description:"Sesión individual para organizar contenidos, comprender temas, resolver dudas y preparar evaluaciones. No reemplaza clases regulares.",local:75000,international:85},
-{group:"SOLANGE “SOL” MARTÍN · PERFIL EN PREPARACIÓN",kind:"pending",name:"Conversación privada · 20 minutos",description:"Encuentro de conversación individual por videollamada, con horario y condiciones acordadas.",local:35000,international:45},
-{group:"SOLANGE “SOL” MARTÍN · PERFIL EN PREPARACIÓN",kind:"pending",name:"Sesión Confidente · 60 minutos",description:"Espacio privado de escucha y conversación. No constituye terapia ni atención psicológica.",local:85000,international:110},
-{group:"SOLANGE “SOL” MARTÍN · PERFIL EN PREPARACIÓN",kind:"pending",name:"Chat y audios · 1 hora",description:"Intercambio privado por chat y mensajes de voz durante una hora acordada.",local:35000,international:45},
-{group:"SOLANGE “SOL” MARTÍN · PERFIL EN PREPARACIÓN",kind:"pending",name:"Experiencia de compañía · 24 horas",description:"Modalidad de contacto distribuido en el día, con franjas y límites previamente acordados.",local:65000,international:85},
-{group:"SOLANGE “SOL” MARTÍN · PERFIL EN PREPARACIÓN",kind:"pending",name:"Plan semanal",description:"Acompañamiento conversacional durante siete días, sujeto a disponibilidad.",local:220000,international:290},
-{group:"SOLANGE “SOL” MARTÍN · PERFIL EN PREPARACIÓN",kind:"pending",name:"Plan mensual",description:"Membresía de conversación privada con frecuencia y horarios definidos de antemano.",local:600000,international:780}
 ];
 const currencies={ARS:"Peso argentino",USD:"Dólar estadounidense",EUR:"Euro",CLP:"Peso chileno",MXN:"Peso mexicano",PEN:"Sol peruano",COP:"Peso colombiano",CAD:"Dólar canadiense"};
 const money=(n,c)=>new Intl.NumberFormat("es",{style:"currency",currency:c,maximumFractionDigits:c==="ARS"||c==="COP"||c==="CLP"?0:2}).format(n);
@@ -489,12 +462,10 @@ function renderCatalog(){
    if(s.kind==="pending")return '<article class="card pending-card"><h3>'+name+'</h3><p>'+description+'</p><div class="prices"><span class="price local">Argentina: '+money(s.local,"ARS")+'</span><span class="price int">'+(currentLanguage==="es"?"Internacional: ":"International: ")+money(s.international,"USD")+'</span></div><div class="small">Publicación y reservas pendientes de autorización y confirmación</div></article>';
    return '<article class="card"><h3>'+name+'</h3><p>'+description+'</p><div class="prices"><span class="price local">Argentina: '+money(s.local,"ARS")+'</span><span class="price int">'+(currentLanguage==="es"?"Internacional: ":"International: ")+money(s.international,"USD")+'</span></div></article>';
   }).join("");
-  const isSol=group.includes("SOLANGE");
   const isSofia=group.startsWith("¿Terminamos de organizar");
-  const heading=isSol?"SOLANGE “SOL” MARTÍN":group;
-  const strap=isSol?"PERFIL DIFERENCIAL · CONVERSACIÓN Y COMPAÑÍA":(isSofia?"SOFÍA VILLANUEVA · COMMUNITY MANAGER":"SYSCOM / EXPERIENCIAS");
-  const manifesto=isSol?'<p class="sol-manifesto">NO ES EL MISMO JUEGO.<br><em>OTRA VOZ. OTRA ACTITUD. OTRO UNIVERSO.</em></p>':"";
-  return '<div class="catalog-group'+(isSol?' sol-group':'')+(isSofia?' sofia-conversation':'')+'"><div class="section-title"><h2>'+heading+'</h2><span>'+strap+'</span></div>'+manifesto+'<div class="grid">'+cards+'</div></div>';
+  const heading=group;
+  const strap=isSofia?"SOFÍA VILLANUEVA · COMMUNITY MANAGER":"SYSCOM / EXPERIENCIAS";
+  return '<div class="catalog-group'+(isSofia?' sofia-conversation':'')+'"><div class="section-title"><h2>'+heading+'</h2><span>'+strap+'</span></div><div class="grid">'+cards+'</div></div>';
  }).join("");
 }
 renderCatalog();
