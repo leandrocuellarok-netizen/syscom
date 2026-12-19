@@ -95,6 +95,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opa
 .sofia-age-card,.sofia-age-card h2,.sofia-age-card p,.sofia-age-card .eyebrow{color:#fff!important}
 .sofia-immersive,.sofia-immersive .sofia-immersive-kicker,.sofia-immersive .sofia-immersive-title,.sofia-immersive .sofia-immersive-subtitle{color:#fff!important}
 .sofia-immersive .sofia-game{color:#090909!important}
+
+/* ACCESO GRATUITO: sin monedero ni bloqueos */
+.sofia-free-label{font:11px 'DM Mono',monospace;color:#a00039;letter-spacing:.08em;text-align:right}
+.sofia-wardrobe .wardrobe-item,
+.sofia-wardrobe .wardrobe-item.locked,
+.sofia-wardrobe .wardrobe-item.unlocked{background:#fff!important;color:#090909!important;border-color:#111!important}
+.sofia-wardrobe .wardrobe-item[aria-pressed=true]{background:var(--pink)!important;box-shadow:3px 3px #111}
+.sofia-wardrobe .wardrobe-item span{color:#090909!important;font:10px 'DM Mono',monospace}
+.sofia-game-foot{color:#333}
 </style>
 </head>
 <body>
@@ -123,19 +132,19 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opa
 <dialog class="sofia-immersive" id="sofiaImmersive" aria-label="Experiencia inmersiva de Sofía">
  <button class="sofia-immersive-close" id="sofiaPortalClose" type="button" aria-label="Cerrar experiencia">CERRAR ✕</button>
  <div class="sofia-game">
-  <div class="sofia-game-head"><h3>ENTRA EN MI MUNDO</h3><div class="sofia-wallet">MONEDERO: <strong id="sofiaCoins">0</strong> ✦</div></div>
+  <div class="sofia-game-head"><h3>ENTRA EN MI MUNDO</h3><span class="sofia-free-label">ACCESO LIBRE · TODOS LOS LOOKS GRATIS</span></div>
   <div class="sofia-game-grid">
    <div class="sofia-avatar-stage" id="avatarStage"><img src="/sofia/sofia_retrato_transparente.png" alt="Sofía, personaje adulto"><span class="sofia-look-tag" id="lookTag">LOOK: ORIGINAL</span></div>
-   <div class="sofia-wardrobe"><h4>EL VESTIDOR</h4><p>Elegí un estilo para Sofía. Los looks bloqueados se habilitan con monedas del juego.</p><div class="sofia-wardrobe-list" id="wardrobeList">
+   <div class="sofia-wardrobe"><h4>EL VESTIDOR</h4><p>Elegí cualquier estilo para Sofía. Todos los looks están disponibles sin monedas ni pagos.</p><div class="sofia-wardrobe-list" id="wardrobeList">
     <button class="wardrobe-item" type="button" data-look="Noir" data-cost="0" aria-pressed="true">NOIR <span>GRATIS</span></button>
     <button class="wardrobe-item" type="button" data-look="Académica" data-cost="0" aria-pressed="false">ACADÉMICA <span>GRATIS</span></button>
-    <button class="wardrobe-item locked" type="button" data-look="Noche rosa" data-cost="30" aria-pressed="false">NOCHE ROSA <span>30 ✦</span></button>
-    <button class="wardrobe-item locked" type="button" data-look=" after hours" data-cost="60" aria-pressed="false">AFTER HOURS <span>60 ✦</span></button>
-    <button class="wardrobe-item locked" type="button" data-look="Editorial" data-cost="90" aria-pressed="false">EDITORIAL <span>90 ✦</span></button>
-    <button class="wardrobe-item locked" type="button" data-look="VIP" data-cost="150" aria-pressed="false">VIP <span>150 ✦</span></button>
-   </div><p id="wardrobeMessage" aria-live="polite">Tu primer acceso suma 20 monedas de bienvenida.</p></div>
+    <button class="wardrobe-item" type="button" data-look="Noche rosa" data-cost="0" aria-pressed="false">NOCHE ROSA <span>GRATIS</span></button>
+    <button class="wardrobe-item" type="button" data-look="After hours" data-cost="0" aria-pressed="false">AFTER HOURS <span>GRATIS</span></button>
+    <button class="wardrobe-item" type="button" data-look="Editorial" data-cost="0" aria-pressed="false">EDITORIAL <span>GRATIS</span></button>
+    <button class="wardrobe-item" type="button" data-look="VIP" data-cost="0" aria-pressed="false">VIP <span>GRATIS</span></button>
+   </div><p id="wardrobeMessage" aria-live="polite">Todos los estilos están habilitados gratuitamente.</p></div>
   </div>
-  <div class="sofia-game-foot"><span>Las monedas de esta versión son puntos de prueba, no tienen valor monetario.</span><button class="coin-action" type="button" id="dailyCoins">BONO DIARIO +5 ✦</button></div>
+  <div class="sofia-game-foot"><span>Acceso gratuito. No necesitás monedas, créditos ni compras para usar el vestidor.</span></div>
  </div>
 </dialog>
 
@@ -146,34 +155,21 @@ const ageAccepted=sessionStorage.getItem('sofiaAdultAccess')==='yes';
 if(ageAccepted)ageGate.hidden=true;
 document.getElementById('ageConfirm').addEventListener('click',()=>{sessionStorage.setItem('sofiaAdultAccess','yes');ageGate.hidden=true;});
 document.getElementById('ageExit').addEventListener('click',()=>{location.href='/';});
-const coinsKey='sofiaDemoCoins', welcomeKey='sofiaDemoWelcome', dailyKey='sofiaDemoDaily';
-let coins=Number(localStorage.getItem(coinsKey)||0);
-if(!localStorage.getItem(welcomeKey)){coins+=20;localStorage.setItem(welcomeKey,'yes');localStorage.setItem(coinsKey,String(coins));}
-const coinDisplay=document.getElementById('sofiaCoins');
 const wardrobeMessage=document.getElementById('wardrobeMessage');
-function renderCoins(){coinDisplay.textContent=String(coins);localStorage.setItem(coinsKey,String(coins));}
-renderCoins();
-document.getElementById('sofiaPortalOpen').addEventListener('click',()=>{if(sessionStorage.getItem('sofiaAdultAccess')!=='yes'){ageGate.hidden=false;return;}portal.showModal();document.body.style.overflow='hidden';});
+document.getElementById('sofiaPortalOpen').addEventListener('click',()=>{
+ if(sessionStorage.getItem('sofiaAdultAccess')!=='yes'){ageGate.hidden=false;return;}
+ portal.showModal();document.body.style.overflow='hidden';
+});
 document.getElementById('sofiaPortalClose').addEventListener('click',()=>portal.close());
 portal.addEventListener('click',event=>{if(event.target===portal)portal.close();});
 portal.addEventListener('close',()=>{document.body.style.overflow='';document.getElementById('sofiaPortalOpen').focus();});
-document.getElementById('dailyCoins').addEventListener('click',()=>{
- const today=new Date().toISOString().slice(0,10);
- if(localStorage.getItem(dailyKey)===today){wardrobeMessage.textContent='El bono diario ya fue reclamado. Volvé mañana.';return;}
- coins+=5;localStorage.setItem(dailyKey,today);renderCoins();wardrobeMessage.textContent='¡Listo! Sumaste 5 monedas de prueba.';
-});
 document.querySelectorAll('.wardrobe-item').forEach(button=>button.addEventListener('click',()=>{
- const cost=Number(button.dataset.cost),look=button.dataset.look.trim();
- if(button.getAttribute('aria-pressed')==='true')return;
- if(cost>0 && !button.classList.contains('unlocked')){
-  if(coins<cost){wardrobeMessage.textContent='Te faltan '+(cost-coins)+' monedas para desbloquear este look.';return;}
-  coins-=cost;button.classList.remove('locked');button.classList.add('unlocked');button.querySelector('span').textContent='DESBLOQUEADO';renderCoins();
- }
+ const look=button.dataset.look.trim();
  document.querySelectorAll('.wardrobe-item').forEach(item=>item.setAttribute('aria-pressed','false'));
  button.setAttribute('aria-pressed','true');
  document.getElementById('lookTag').textContent='LOOK: '+look.toUpperCase();
  document.getElementById('avatarStage').dataset.look=look.toLowerCase().replaceAll(' ','-');
- wardrobeMessage.textContent='Look seleccionado: '+look+'.';
+ wardrobeMessage.textContent='Look seleccionado: '+look+'. Acceso gratuito.';
 }));
 const sofiaForm=document.getElementById("sofiaForm");
 const input=document.getElementById("sofiaInput");
