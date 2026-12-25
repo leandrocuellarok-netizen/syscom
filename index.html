@@ -347,6 +347,29 @@ footer .temu-caption {
   <p class="age-gate-denied" id="ageGateDenied" aria-live="polite"></p>
  </div>
 </div>
+<script>
+(function(){
+ const gate=document.getElementById("ageGate");
+ const yes=document.getElementById("ageGateYes");
+ const no=document.getElementById("ageGateNo");
+ const denied=document.getElementById("ageGateDenied");
+ if(!gate||!yes||!no)return;
+ let verified=false;
+ try{verified=sessionStorage.getItem("syscom_age_verified")==="yes";}catch(e){}
+ if(verified){gate.remove();return;}
+ document.body.style.overflow="hidden";
+ yes.addEventListener("click",function(){
+  try{sessionStorage.setItem("syscom_age_verified","yes");}catch(e){}
+  gate.remove();
+  document.body.style.overflow="";
+ });
+ no.addEventListener("click",function(){
+  try{sessionStorage.removeItem("syscom_age_verified");}catch(e){}
+  denied.textContent="ACCESO DENEGADO. NO PODÉS INGRESAR A ESTE SITIO.";
+  yes.disabled=true;no.disabled=true;
+ });
+})();
+</script>
 
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MNSZSZ9X" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -674,14 +697,7 @@ if(sofiaForm){
 
 
 
-const ageGate=document.getElementById("ageGate");
-const ageYes=document.getElementById("ageGateYes");
-const ageNo=document.getElementById("ageGateNo");
-const ageDenied=document.getElementById("ageGateDenied");
-if(sessionStorage.getItem("syscom_age_verified")==="yes"){ageGate.remove();}
-else{document.body.style.overflow="hidden";ageYes.focus();}
-ageYes.addEventListener("click",()=>{sessionStorage.setItem("syscom_age_verified","yes");ageGate.remove();document.body.style.overflow="";});
-ageNo.addEventListener("click",()=>{sessionStorage.removeItem("syscom_age_verified");ageDenied.textContent="ACCESO DENEGADO. NO PODÉS INGRESAR A ESTE SITIO.";ageYes.disabled=true;ageNo.disabled=true;});
+
 
 updateWorldClocks();setInterval(updateWorldClocks,1000);applyLanguage("es");
 document.getElementById("amount").addEventListener("input",convert);[from,to].forEach(el=>el.addEventListener("change",convert));loadRates();
