@@ -318,9 +318,36 @@ footer .temu-caption {
   color: #080808 !important;
 }
 
+
+/* Control de acceso +18 */
+.age-gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.97);color:#fff}
+.age-gate-panel{width:min(520px,100%);padding:34px 26px;background:#090909;border:2px solid var(--pink);box-shadow:10px 10px 0 var(--pink);text-align:center;transform:rotate(-1deg)}
+.age-gate-kicker{font:12px 'DM Mono',monospace;letter-spacing:.18em;color:var(--pink);text-transform:uppercase}
+.age-gate h1{font:900 clamp(48px,10vw,78px)/.85 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:18px 0}
+.age-gate p{font:14px 'DM Mono',monospace;line-height:1.5;color:#eee}
+.age-gate-actions{display:flex;justify-content:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+.age-gate button{min-width:118px;padding:13px 22px;border:2px solid var(--pink);background:var(--pink);color:#090909;font:900 22px 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;cursor:pointer;box-shadow:4px 4px 0 #fff}
+.age-gate button:last-child{background:#090909;color:var(--pink);box-shadow:4px 4px 0 var(--pink)}
+.age-gate button:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.age-gate-denied{min-height:24px;margin-top:22px;color:var(--pink)!important;font-weight:700}
+
 </style>
 </head>
 <body>
+
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+ <div class="age-gate-panel">
+  <div class="age-gate-kicker">SYSCOM · ACCESS CONTROL · +18</div>
+  <h1 id="ageGateTitle">¿Sos mayorcito?</h1>
+  <p>Este sitio contiene material y experiencias para personas adultas. Para continuar, confirmá que tenés 18 años o más.</p>
+  <div class="age-gate-actions">
+   <button type="button" id="ageGateYes">SÍ</button>
+   <button type="button" id="ageGateNo">NO</button>
+  </div>
+  <p class="age-gate-denied" id="ageGateDenied" aria-live="polite"></p>
+ </div>
+</div>
+
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MNSZSZ9X" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
@@ -645,6 +672,16 @@ if(sofiaForm){
 
 
 
+
+
+const ageGate=document.getElementById("ageGate");
+const ageYes=document.getElementById("ageGateYes");
+const ageNo=document.getElementById("ageGateNo");
+const ageDenied=document.getElementById("ageGateDenied");
+if(sessionStorage.getItem("syscom_age_verified")==="yes"){ageGate.remove();}
+else{document.body.style.overflow="hidden";ageYes.focus();}
+ageYes.addEventListener("click",()=>{sessionStorage.setItem("syscom_age_verified","yes");ageGate.remove();document.body.style.overflow="";});
+ageNo.addEventListener("click",()=>{sessionStorage.removeItem("syscom_age_verified");ageDenied.textContent="ACCESO DENEGADO. NO PODÉS INGRESAR A ESTE SITIO.";ageYes.disabled=true;ageNo.disabled=true;});
 
 updateWorldClocks();setInterval(updateWorldClocks,1000);applyLanguage("es");
 document.getElementById("amount").addEventListener("input",convert);[from,to].forEach(el=>el.addEventListener("change",convert));loadRates();
