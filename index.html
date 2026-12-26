@@ -411,16 +411,9 @@ footer .temu-caption {
  <section class="friday-letter" aria-labelledby="friday-title">
  <div class="friday-inner">
   <div class="friday-kicker">SYSCOM / VIERNES DE FICCIÓN</div>
-  <h2 id="friday-title">UN RELATO PARA <em>TERMINAR LA SEMANA.</em></h2>
-  <p class="friday-copy">Los viernes a las <strong>21:15</strong>, una historia de tono erótico, escrita para leer sin apuro. Y una foto de regalo para cerrar la semana.</p>
-  <p class="friday-note">Un email. Nada más. Sin formularios eternos.</p>
-  <form id="syscomNewsletter" class="friday-form">
-   <label class="sr-only" for="syscomNewsletterEmail">Tu email</label>
-   <input id="syscomNewsletterEmail" name="email" type="email" autocomplete="email" placeholder="TU EMAIL" required maxlength="254">
-   <button type="submit">QUIERO RECIBIRLO ↗</button>
-  </form>
-  <p class="friday-consent">Al suscribirte aceptás recibir este envío semanal de SYSCOM. Podés darte de baja cuando quieras.</p>
-  <p id="syscomNewsletterStatus" class="friday-status" aria-live="polite"></p>
+  <h2 id="friday-title">¿TE GUSTARÍA <em>ESCRIBIRME?</em></h2>
+  <p class="friday-copy">¿Preferís hablar por email? Podés escribirme directamente. Leo cada mensaje.</p>
+  <a class="friday-form" href="mailto:SOFIAGSECRETARIA@GMAIL.COM">ENVIAR UN E-MAIL ↗</a>
  </div>
 </section>
 <section class="poster-section" aria-label="La confidente y la universitaria">
@@ -641,35 +634,7 @@ async function loadRates(){const status=document.getElementById("fxStatus");try{
 const clockZones=[{name:"Argentina",zone:"America/Argentina/Buenos_Aires"},{name:"Chile · Santiago",zone:"America/Santiago"},{name:"México · Ciudad de México",zone:"America/Mexico_City"},{name:"Brasil · São Paulo",zone:"America/Sao_Paulo"},{name:"España · Madrid",zone:"Europe/Madrid"},{name:"Francia · París",zone:"Europe/Paris"},{name:"EE.UU. · Nueva York",zone:"America/New_York"},{name:"Italia · Roma",zone:"Europe/Rome"},{name:"Alemania · Berlín",zone:"Europe/Berlin"}];
 function updateWorldClocks(){const now=new Date();const clocks=clockZones.map((city,index)=>{const parts=new Intl.DateTimeFormat("en-GB",{timeZone:city.zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(now);const hour=Number(parts.find(p=>p.type==="hour").value),minute=Number(parts.find(p=>p.type==="minute").value);return {...city,index,minutes:hour*60+minute,time:new Intl.DateTimeFormat(currentLanguage==="es"?"es-AR":"en-US",{timeZone:city.zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(now)};});const argentina=clocks[0];const others=clocks.slice(1).sort((a,b)=>a.minutes-b.minutes||a.index-b.index);document.getElementById("worldClocks").innerHTML=[argentina,...others].map(c=>'<div class="clock-item"><span class="clock-city">'+c.name+'</span><strong class="clock-time">'+c.time+'</strong></div>').join("");}
 
-const syscomNewsletter=document.getElementById("syscomNewsletter");
-if(syscomNewsletter){
- const emailInput=document.getElementById("syscomNewsletterEmail");
- const status=document.getElementById("syscomNewsletterStatus");
- syscomNewsletter.addEventListener("submit",async event=>{
-  event.preventDefault();
-  const email=emailInput.value.trim().toLowerCase();
-  if(!email||email.length>254){status.textContent="Revisá el email e intentá nuevamente.";return;}
-  const button=syscomNewsletter.querySelector("button");
-  button.disabled=true;status.textContent="Registrando tu suscripción…";
-  try{
-   const response=await fetch("https://mwnvsquprizeolucggod.supabase.co/rest/v1/newsletter_subscribers",{
-    method:"POST",
-    headers:{"Content-Type":"application/json","apikey":"sb_publishable_R0uFamr_nC6XkcQ7gnRhDw_564yMB-C","Prefer":"return=minimal"},
-    body:JSON.stringify({email,source:"syscom",is_active:true})
-   });
-   if(response.status===201||response.status===204){
-    status.textContent="Listo. Revisá tu email: te esperamos el viernes a las 21:15.";
-    syscomNewsletter.reset();
-   }else if(response.status===409){
-    status.textContent="Ese email ya está registrado.";
-   }else{
-    throw new Error("HTTP "+response.status);
-   }
-  }catch(error){
-   status.textContent="No pudimos registrar tu email. Probá nuevamente más tarde.";
-  }finally{button.disabled=false;}
- });
-}
+
 const sofiaForm=document.getElementById("sofiaForm");
 if(sofiaForm){
  const input=document.getElementById("sofiaInput");
