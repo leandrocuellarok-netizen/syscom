@@ -495,25 +495,7 @@ footer .temu-caption {
 </section>
 
 
-<section class="member-access" id="syscomMemberAccess" aria-labelledby="memberAccessTitle">
- <div class="member-access-inner">
-  <div class="member-access-kicker">SYSCOM / MEMBERS · +18</div>
-  <h2 id="memberAccessTitle">CONTENIDO <em>PARA MIEMBROS.</em></h2>
-  <p>Creá una cuenta gratuita para acceder al espacio privado de SYSCOM. Registro voluntario y exclusivo para personas adultas.</p>
-  <div class="member-access-actions">
-   <button type="button" id="memberOpenSignup">CREAR CUENTA GRATIS</button>
-   <button type="button" id="memberOpenLogin" class="member-secondary">YA TENGO CUENTA</button>
-  </div>
-  <p class="member-access-status" id="memberAccessStatus" aria-live="polite">El acceso se habilitará cuando se vincule el proyecto de autenticación de SYSCOM.</p>
-  <div class="member-form" id="memberForm" hidden>
-   <label for="memberEmail">Correo electrónico</label><input id="memberEmail" type="email" autocomplete="email" placeholder="tu@email.com">
-   <label for="memberPassword">Contraseña</label><input id="memberPassword" type="password" autocomplete="new-password" minlength="10" placeholder="Mínimo 10 caracteres">
-   <label class="member-consent"><input type="checkbox" id="memberAdult"> Confirmo que tengo 18 años o más.</label>
-   <button type="button" id="memberSubmit">CREAR CUENTA</button>
-   <button type="button" id="memberForgot" class="member-secondary">RECUPERAR CONTRASEÑA</button>
-  </div>
- </div>
-</section>
+
 
 <footer><div class="wrap">
  <div class="footer-top"><div><h2>Contact<br>for <span>purchase.</span></h2><a class="buy" href="https://wa.me/5491124826532" target="_blank" rel="noopener">Telegram +18 ↗</a>
@@ -726,17 +708,6 @@ if(sofiaForm){
 updateWorldClocks();setInterval(updateWorldClocks,1000);applyLanguage("es");
 document.getElementById("amount").addEventListener("input",convert);[from,to].forEach(el=>el.addEventListener("change",convert));loadRates();
 </script>
-<script>
 
-(function(){
- const form=document.getElementById("memberForm");
- const status=document.getElementById("memberAccessStatus");
- const open=(login)=>{form.hidden=false;document.getElementById("memberAdult").checked=false;document.getElementById("memberSubmit").textContent=login?"INGRESAR":"CREAR CUENTA";status.textContent="El sistema de cuentas todavía no está vinculado al proyecto propio de SYSCOM.";};
- document.getElementById("memberOpenSignup").addEventListener("click",()=>open(false));
- document.getElementById("memberOpenLogin").addEventListener("click",()=>open(true));
- document.getElementById("memberSubmit").addEventListener("click",()=>{status.textContent="Registro aún no disponible: falta vincular Supabase Auth de SYSCOM. No se envió ni guardó tu contraseña.";});
- document.getElementById("memberForgot").addEventListener("click",()=>{status.textContent="La recuperación estará disponible cuando se active la autenticación de SYSCOM.";});
-})();
-</script>
 </body>
 </html>
