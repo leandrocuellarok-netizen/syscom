@@ -148,7 +148,7 @@ to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){}
 /* Punk jukebox */
 .jukebox-fab{position:fixed;right:22px;bottom:22px;z-index:30;border:3px solid #090909;background:var(--pink);color:#090909;padding:12px 16px;font:900 23px/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;box-shadow:6px 6px 0 #090909;transform:rotate(-3deg);cursor:pointer}
 .jukebox-fab span{display:block;font:10px 'DM Mono',monospace;letter-spacing:.12em;margin-top:4px}
-.jukebox-panel{position:fixed;right:22px;bottom:88px;z-index:31;width:min(370px,calc(100vw - 28px));max-height:min(72vh,650px);overflow:hidden;background:#090909;color:#fff;border:3px solid var(--pink);box-shadow:8px 8px 0 #090909}
+.jukebox-panel{position:fixed;right:22px;bottom:88px;z-index:31;width:min(370px,calc(100vw - 28px));max-height:min(72vh,650px);overflow-y:auto;overflow-x:hidden;background:#090909;color:#fff;border:3px solid var(--pink);box-shadow:8px 8px 0 #090909}
 .jukebox-panel[hidden]{display:none}
 .jukebox-head{display:flex;justify-content:space-between;align-items:center;padding:14px 15px;background:var(--pink);color:#090909;border-bottom:3px solid #090909}
 .jukebox-head h2{font:900 34px/.9 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:0}
@@ -600,12 +600,20 @@ footer .temu-caption {
  <span class="social-logo-item" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3v11.2a4.2 4.2 0 1 1-3.5-4.1"/><path d="M14 3c.5 3 2.3 4.8 5.5 5.2"/></svg> TikTok</span>
  <span class="social-logo-item" aria-hidden="true"><span class="hostinger-mark">H</span> Hostinger</span>
  </div></div></div></footer>
-<div class="jukebox-panel" id="punkJukebox" hidden aria-label="Rocola punk">
- <div class="jukebox-head"><div><h2>ROCOLA</h2><p>YOUTUBE · PLAY / PAUSE</p></div><button class="jukebox-close" id="jukeboxClose" type="button" aria-label="Cerrar rocola">×</button></div>
+<div class="jukebox-panel" id="punkJukebox" hidden aria-label="Rocola SYSCOM">
+ <div class="jukebox-head"><div><h2>ROCOLA</h2><p>SYSCOM SOUND SYSTEM · PLAY / PAUSE</p></div><button class="jukebox-close" id="jukeboxClose" type="button" aria-label="Cerrar rocola">×</button></div>
+ <div class="jukebox-list">
+  <div class="jukebox-track" style="align-items:flex-start">
+   <span class="jukebox-number">01</span>
+   <div class="jukebox-song"><strong>YOU´RE NOT SOFÍA VILLANUEVA BY NANO VILANOVA</strong><small>SYSCOM EXCLUSIVE · ORIGINAL TRACK</small>
+    <audio controls preload="metadata" loop style="display:block;width:100%;margin-top:10px"><source src="/assets/audio/YOU%C2%B4RE%20NOT%20SOF%C3%8DA%20VILLANUEVA%20BY%20NANO%20VILANOVA.mp3" type="audio/mpeg">Tu navegador no puede reproducir audio HTML5.</audio>
+   </div>
+  </div>
+ </div>
  <div class="jukebox-player">
   <iframe id="punkJukeboxPlayer" title="Rocola punk de SYSCOM" src="https://www.youtube.com/embed/G2ovFGtREwU?autoplay=0&rel=0" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
  </div>
- <div class="jukebox-foot">Reproducción integrada de YouTube. Usá los controles del reproductor para iniciar o pausar el tema.</div>
+ <div class="jukebox-foot">Elegí un tema y usá sus controles para reproducir o pausar. El tema original de Nano Vilanova está disponible en la parte superior.</div>
 </div>
 <button class="jukebox-fab" id="punkJukeboxToggle" type="button" aria-controls="punkJukebox" aria-expanded="false">♫ ROCOLA<span>PRESS PLAY / GET LOST</span></button>
 <script>
