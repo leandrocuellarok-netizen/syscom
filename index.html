@@ -390,7 +390,7 @@ footer .temu-caption {
    <div class="mini"><span>Student YNFORMATION System ·</span><span class="confidential">CO<span class="conf-m">M</span>FIDENTIAL</span></div>
    <h1>We love to work (like this)</h1>
    <p>Content, community and digital experiences. Find us on Telegram.</p>
-   <a class="hero-cta" href="https://www.instagram.com/web_syscom.sbs?knvt=MTk5a3k5OTR2dHZqbw==" target="_blank" rel="noopener">ESCRIBIME POR INSTAGRAM ↗</a>
+   <a class="hero-cta" href="https://t.me/pequitaspublic" target="_blank" rel="noopener">ESCRIBIME PARA ENTRAR EN TELEGRAM GRATIS ↗</a>
    <a class="hero-cta" href="https://www.instagram.com/web_syscom.sbs?knvt=MTk5a3k5OTR2dHZqbw==" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-top:20px;background:#ff075c;color:#090909;border:2px solid #fff;box-shadow:5px 5px 0 #fff">ESCRIBIME POR INSTAGRAM ↗</a>
   </div>
   
@@ -567,7 +567,7 @@ footer .temu-caption {
 <script>
 const translations={
 es:{
-kicker:"CONOCEME",heroTitle:"Dos universos. <em>Una plataforma.</em>",heroText:"Comunicación, desarrollo web y experiencias privadas. Conocé a Sofía y Sol.",heroButton:"ESCRIBIME POR INSTAGRAM ↗",
+kicker:"CONOCEME",heroTitle:"Dos universos. <em>Una plataforma.</em>",heroText:"Comunicación, desarrollo web y experiencias privadas. Conocé a Sofía y Sol.",heroButton:"ESCRIBIME PARA ENTRAR EN TELEGRAM GRATIS ↗",
 intro:'<span>ME GUSTA ESCRIBIR CUENTOS ERÓTICOS DESDE CHICA.</span><br>Trabajo como <strong>COMMUNITY MANAGER Y ASISTENTE DIGITAL</strong> para tareas como diseño web (obviamente hay un <em>PLUSSSSS</em>). Soy una chica real y común como cualquier otra. Apasionada por los libros y la <strong>COMUNICACIÓN SOCIAL</strong> (estudio eso).',
 catalog:"Catálogo / Servicios",currency:"Conversor de divisas",currencySub:"Cotizaciones de referencia en vivo · Convertí entre monedas.",amount:"Importe",from:"De",to:"A",estimated:"Resultado estimado",world:"Reloj mundial",worldSub:"Hora local · agenda internacional en vivo",worldNotice:"Argentina aparece primero. Las demás ubicaciones se ordenan según su hora local. La hora de EE.UU. corresponde a Nueva York.",
 posterCaption:"La confidente y la universitaria · Vida universitaria",contact:"Contacto para",purchase:"comprar.",telegram:"ESCRIBIME POR INSTAGRAM ↗",pay:"Abonar por Mercado Pago Argentina ↗",joke:"Mostrá ese comprobante y no chamuyes (jaja)",follow:"Seguir / Contacto",official:"Canales oficiales",waOpen:"◉ Escribime por Instagram ↗",waSales:"INSTAGRAM",waContact:"MESSAGE ME ON INSTAGRAM ↗",footer:"",credit:"SYSCOM — SITIO REALIZADO POR SOFÍA VILLANUEVA - LA CONFIDENTE Y LA UNIVERSITARIA",coupon:"CUPÓN DE DTO.",
@@ -576,7 +576,7 @@ communityTitle:"Virtual Sexy Assistant · Community Manager",communityDesc:"Pote
 audio:"Audio personalizado",audioDesc:"Mensaje de voz creado según el tema, el tono y la duración acordados.",premium:"Audio premium",premiumDesc:"Audio más extenso con una consigna y estilo definidos previamente.",gfe:"Experiencia GFE · 24 horas",gfeDesc:"Atención personalizada durante 24 horas, con límites y horarios acordados.",vip:"Experiencia VIP · 7 días",vipDesc:"Plan semanal de interacción privada, sujeto a disponibilidad y condiciones.",videoCall:"Videollamada · 15 minutos",videoCallDesc:"Encuentro virtual breve con horario reservado y reglas claras.",greeting:"Saludo en video",greetingDesc:"Video breve personalizado para una ocasión o mensaje especial.",rating:"Rating y devolución",ratingDesc:"Opinión personalizada sobre el material o la consigna que envíes.",story:"Historia interactiva",storyDesc:"Relato por entregas con decisiones que orientan el desarrollo.",club:"Club privado · mensual",clubDesc:"Acceso mensual a publicaciones y contenidos exclusivos del club.",night:"Audio nocturno",nightDesc:"Audio breve de tono relajante, preparado según tus preferencias."
 },
 en:{
-kicker:"GET TO KNOW ME",heroTitle:"Two worlds. <em>One platform.</em>",heroText:"Communication, web development and private experiences. Meet Sofía and Sol.",heroButton:"MESSAGE ME ON INSTAGRAM ↗",
+kicker:"GET TO KNOW ME",heroTitle:"Two worlds. <em>One platform.</em>",heroText:"Communication, web development and private experiences. Meet Sofía and Sol.",heroButton:"JOIN ME ON TELEGRAM FOR FREE ↗",
 intro:"University life, notes, texts, classes, assignments, midterms and finals. <strong>We love university girl content on Telegram.</strong>",
 catalog:"Catalog / Services",currency:"Currency converter",currencySub:"Live reference exchange rates · Convert between currencies.",amount:"Amount",from:"From",to:"To",estimated:"Estimated result",world:"World clock",worldSub:"Local time · live international schedule",worldNotice:"Argentina appears first. Other locations are ordered by their local time. U.S. time is represented by New York.",
 posterCaption:"The confidante and the university student · University life",contact:"Contact to",purchase:"purchase.",telegram:"MESSAGE ME ON INSTAGRAM ↗",pay:"Pay with Mercado Pago Argentina ↗",joke:"Show the receipt and don't try to fool me (haha)",follow:"Follow / Contact",official:"Official channels",waOpen:"◉ Message me on Instagram ↗",waSales:"INSTAGRAM",waContact:"MESSAGE ME ON INSTAGRAM ↗",footer:"",credit:"SYSCOM — WEBSITE CREATED BY SOFÍA VILLANUEVA - YOUR UNIVERSITY GIRL",coupon:"DISCOUNT COUPON",
@@ -590,7 +590,7 @@ function applyLanguage(lang){
  const t=translations[lang];
  document.getElementById("languageToggle").textContent=lang==="es"?"EN":"ES";
  const set=(selector,value)=>{const el=document.querySelector(selector);if(el&&value!==undefined)el.innerHTML=value;};
- set(".hero-copy h1",t.heroTitle);set(".hero-copy p",t.heroText);set(".hero-cta",t.heroButton);
+ set(".hero-copy h1",t.heroTitle);set(".hero-copy p",t.heroText);set(".hero-cta:first-of-type",t.heroButton);
  const kickerLink=document.querySelector(".kicker a");if(kickerLink)kickerLink.textContent=t.kicker+" ↓";
  set(".intro p",t.intro);
  set(".tools .panel:first-child h2",t.currency);set(".tools .panel:first-child .sub",t.currencySub);
