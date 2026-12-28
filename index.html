@@ -62,6 +62,17 @@ a{color:inherit}
 .section-title h2{font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(42px,7vw,76px);line-height:.9;text-transform:uppercase;margin:0}
 .section-title span{font-family:'DM Mono',monospace;font-size:11px;text-transform:uppercase}
 .redes-banner{padding:18px 0 30px}.redes-banner figure{margin:0;border:2px solid #090909;box-shadow:7px 7px 0 var(--pink)}.redes-banner img{display:block;width:100%;height:auto;}.catalog{padding:8px 0 60px}
+.experiences{padding:28px 0 54px}
+.experience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.experience-card{position:relative;background:#fff;border:2px solid #090909;padding:22px 20px 20px;min-height:220px;box-shadow:6px 6px 0 var(--pink)}
+.experience-card .number{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;background:var(--pink);color:#090909;border:2px solid #090909;font:900 22px "Barlow Condensed",Impact,sans-serif;margin-bottom:12px}
+.experience-card h3{font:900 clamp(25px,3vw,34px)/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:0 0 12px}
+.experience-card p{font-size:13px;line-height:1.5;margin:0 0 15px}
+.experience-card .prices{margin-top:auto}
+.experience-card .price{font-size:11px}
+.experience-important{margin-top:22px;padding:18px 20px;background:#090909;color:#fff;border:2px solid var(--pink);box-shadow:6px 6px 0 #090909;font:900 clamp(20px,3vw,28px)/1.1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;text-align:center}
+.experience-important span{color:var(--pink)}
+@media(max-width:700px){.experience-grid{grid-template-columns:1fr}.experience-card{min-height:0}}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.catalog-group{margin:0 0 54px}.catalog-group .section-title h2{font-size:clamp(30px,5vw,58px)}.pending-card{border-style:dashed}.pending-card .price{background:#111;color:#fff}
 .card{position:relative;background:#fff;border:1px solid #111;padding:20px 20px 18px;min-height:160px;box-shadow:5px 5px 0 #111}
 .card h3{font-family:'Barlow Condensed',Impact,sans-serif;font-size:29px;line-height:1;text-transform:uppercase;margin:0 0 9px}
@@ -409,8 +420,41 @@ footer .temu-caption {
   <a href="https://www.instagram.com/web_syscom.sbs?knvt=MTk5a3k5OTR2dHZqbw==" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#ff075c;color:#080808;padding:10px 14px;text-decoration:none;font-weight:700"> @WEB_SYSCOM.SBS ↗</a>
  </div>
 
+ <section class="experiences" aria-labelledby="experiences-title">
+  <div class="section-title"><h2 id="experiences-title">Experiencias</h2><span>SYSCOM · +18</span></div>
+  <div class="experience-grid">
+   <article class="experience-card">
+    <span class="number">1</span>
+    <h3>Videollamada hasta acabar!!!</h3>
+    <p>Yo no ofrezco como las otras unos minutos y después te quedás con las ganas. Te doy todo. Hasta puede ser dos veces en el mismo momento si querés ;)</p>
+    <div class="prices"><span class="price">ARS 120.000</span><span class="price int">USD 72 aprox.</span></div>
+   </article>
+   <article class="experience-card">
+    <span class="number">2</span>
+    <h3>Canal VIP de verdad y explícito</h3>
+    <p>No vas a ver algunas fotitos subidas de tono. Ahí quienes venden VIP y después VIP Premium y Premium Premium jajaja. Yo te doy todo de una y de forma permanente. La idea es llegar a 100 imágenes y videos explícitos XXX en 2027.</p>
+    <p>Te quedás para siempre o elegís el acceso mensual.</p>
+    <div class="prices"><span class="price">PARA SIEMPRE · ARS 150.000 / USD 90 aprox.</span><span class="price int">POR MES · ARS 80.000 / USD 48 aprox.</span></div>
+   </article>
+   <article class="experience-card">
+    <span class="number">3</span>
+    <h3>Dickrate Premium</h3>
+    <p>Me gusta verla, pero también levantarla bien. Te la califico, pero antes te muestro lo que tengo puesto.</p>
+    <p>Promo por enero · duración: 15 minutos.</p>
+    <div class="prices"><span class="price">ARS 60.000</span><span class="price int">USD 36 aprox.</span></div>
+   </article>
+   <article class="experience-card">
+    <span class="number">4</span>
+    <h3>Video personalizado · +5 minutos</h3>
+    <p>Sólo acepto videos personalizados por más de 5 minutos. Duración de 5 a 8 minutos. Puede ser cualquier cosa que esté a mi alcance. Se charla.</p>
+    <div class="prices"><span class="price">ARS 250.000</span><span class="price int">USD 150 aprox.</span></div>
+   </article>
+  </div>
+  <div class="experience-important"><span>Importante:</span> hoy no hago encuentros. Mañana tampoco. Kiosco cerrado.</div>
+  <p class="small" style="margin-top:18px">Valores en USD aproximados al dólar MEP de referencia: ARS 1.664,79 por USD. Se actualizan según la cotización al contratar.</p>
+ </section>
  <section class="catalog">
-  <div class="section-title"><h2>Servicios y experiencias</h2><span>PLATAFORMA SYSCOM</span></div>
+  <div class="section-title"><h2>Servicios de comunicación y web</h2><span>PLATAFORMA SYSCOM</span></div>
   <div id="catalog"></div>
  </section>
 
