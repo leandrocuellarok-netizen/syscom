@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Demostración conceptual de SYScom Experience Lab: un showroom digital interactivo con un asistente de información.">
+  <title>SYScom Experience Lab | Showroom interactivo</title>
+  <style>
+    :root{color-scheme:dark;--bg:#09090d;--panel:#121219;--panel2:#191923;--line:#30303d;--pink:#ff2c86;--pink2:#ff6aaa;--text:#f5f3f7;--muted:#aaa7b3;--green:#a8e6c2}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 75% 0%,#281026 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit}
+    button,input{font:inherit}
+    button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pink2);outline-offset:3px}
+    .shell{width:min(1160px,calc(100% - 40px));margin:auto}
+    .top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff18}
+    .brand{font-weight:900;letter-spacing:.13em;text-decoration:none;font-size:1.05rem}
+    .brand span{color:var(--pink)}
+    .status{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+    .hero{padding:68px 0 42px;max-width:850px}
+    .eyebrow{color:var(--pink2);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    h1{font-size:clamp(2.8rem,7vw,5.8rem);line-height:.96;letter-spacing:-.065em;margin:17px 0 20px;max-width:850px}
+    h1 span{color:var(--pink)}
+    .lead{font-size:clamp(1.05rem,2vw,1.25rem);color:#c6c2ce;max-width:660px;margin:0}
+    .demo-note{display:inline-flex;gap:9px;align-items:center;border:1px solid #ff2c8655;background:#ff2c8610;color:#ffd6e7;padding:9px 12px;border-radius:999px;font-size:.76rem;margin-top:24px}
+    .demo-note:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+    .layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,.75fr);gap:18px;align-items:start;padding:20px 0 70px}
+    .stage,.assistant,.details{background:linear-gradient(145deg,#171720,#101016);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+    .stage-head{display:flex;justify-content:space-between;align-items:center;padding:17px 19px;border-bottom:1px solid var(--line);gap:12px}
+    .stage-head strong{font-size:.83rem;letter-spacing:.1em;text-transform:uppercase}
+    .stage-head small{color:var(--muted)}
+    .scene{position:relative;min-height:390px;overflow:hidden;background:linear-gradient(145deg,#302238,#161924 48%,#0c1119);isolation:isolate}
+    .scene:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 47%,#ffffff08 47.2% 47.6%,transparent 47.8%),radial-gradient(ellipse at 70% 25%,#ff5a9b33,transparent 40%);z-index:-1}
+    .scene:after{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(0deg,#09090d99,transparent);z-index:-1}
+    .architecture{position:absolute;inset:12% 9% 12%;border:1px solid #ffffff55;transform:perspective(700px) rotateY(-13deg) rotateX(3deg);box-shadow:22px 20px 0 #00000024,0 0 70px #ff2c8620}
+    .architecture .window{position:absolute;left:8%;top:10%;width:43%;height:60%;border:7px solid #d9d1dd55;background:linear-gradient(145deg,#8b718f55,#f5b7ce18 55%,#101a2b);box-shadow:inset 0 0 40px #f4d8e744}
+    .architecture .wall{position:absolute;right:0;top:0;width:42%;height:100%;background:linear-gradient(110deg,#4d354f,#171722);border-left:1px solid #ffffff44}
+    .architecture .floor{position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(170deg,#8e6a7955,#25202b);clip-path:polygon(0 0,100% 0,85% 100%,12% 100%)}
+    .architecture .light{position:absolute;right:12%;top:16%;width:5px;height:42%;background:var(--pink);box-shadow:0 0 25px 7px #ff2c8666}
+    .scene-label{position:absolute;left:24px;bottom:22px}
+    .scene-label span{display:block;color:#f5b6d0;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase}
+    .scene-label strong{display:block;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.04em}
+    .scene[data-room="cocina"]{background:linear-gradient(145deg,#28323b,#11151c 55%,#281a25)}
+    .scene[data-room="cocina"] .architecture .window{left:48%;width:35%;height:45%;top:13%}
+    .scene[data-room="cocina"] .architecture .wall{right:auto;left:0;width:37%;background:linear-gradient(110deg,#5b4b4e,#171722)}
+    .scene[data-room="dormitorio"]{background:linear-gradient(145deg,#35243a,#141521 55%,#0b1019)}
+    .scene[data-room="dormitorio"] .architecture .window{width:28%;left:62%;height:50%}
+    .scene[data-room="jardin"]{background:linear-gradient(145deg,#1b3b38,#101b20 55%,#181622)}
+    .scene[data-room="jardin"] .architecture .window{width:68%;height:70%;left:12%;top:8%;background:linear-gradient(145deg,#8cc9a355,#d5edb922 50%,#183c35)}
+    .scene[data-room="jardin"] .architecture .wall{opacity:.28}
+    .scene[data-room="jardin"] .architecture .light{background:#a8e6c2;box-shadow:0 0 25px 7px #a8e6c266}
+    .room-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px}
+    .room-nav button{background:#1a1a24;border:1px solid var(--line);color:#d9d6df;border-radius:11px;padding:11px 8px;cursor:pointer;font-size:.82rem}
+    .room-nav button[aria-pressed="true"]{background:#ff2c8618;border-color:var(--pink);color:#fff}
+    .side{display:grid;gap:18px}
+    .assistant{padding:20px}
+    .assistant-head{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+    .avatar{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,var(--pink),#762b74);display:grid;place-items:center;font-weight:900}
+    .assistant-head strong{display:block}
+    .assistant-head small{color:var(--green);font-size:.72rem}
+    .bubble{padding:14px;border:1px solid #ffffff12;border-radius:13px;background:#ffffff07;color:#d9d6df;font-size:.91rem;min-height:88px}
+    .suggestions{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}
+    .suggestions button{border:1px solid #4b3444;background:#211722;color:#f5c8dc;border-radius:999px;padding:7px 10px;font-size:.73rem;cursor:pointer}
+    .ask{display:flex;gap:7px}
+    .ask input{min-width:0;flex:1;background:#0d0d13;border:1px solid var(--line);border-radius:10px;padding:11px;color:#fff}
+    .ask button,.primary{border:0;background:var(--pink);color:#180711;font-weight:850;border-radius:10px;padding:11px 14px;cursor:pointer}
+    .fine{color:var(--muted);font-size:.72rem;margin:11px 0 0}
+    .details{padding:20px}
+    .details h2{margin:0 0 8px;font-size:1.1rem}
+    .details p{margin:0;color:#c4c0cb;font-size:.88rem}
+    .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}
+    .fact{background:#ffffff08;border:1px solid #ffffff10;border-radius:12px;padding:10px}
+    .fact strong{display:block;font-size:1.08rem}
+    .fact span{font-size:.68rem;color:var(--muted)}
+    .bottom{padding:0 0 70px}
+    .bottom-card{border:1px solid #4a2940;background:linear-gradient(120deg,#1c111c,#11111a);border-radius:20px;padding:27px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .bottom-card h2{font-size:clamp(1.4rem,3vw,2rem);margin:0 0 7px}
+    .bottom-card p{color:var(--muted);margin:0;max-width:620px;font-size:.9rem}
+    .foot{border-top:1px solid #ffffff18;padding:20px 0 35px;color:#898592;font-size:.74rem;display:flex;justify-content:space-between;gap:20px}
+    @media(max-width:820px){.layout{grid-template-columns:1fr}.scene{min-height:330px}.hero{padding-top:48px}}
+    @media(max-width:520px){.shell{width:min(100% - 26px,1160px)}.top{align-items:flex-start}.status{max-width:130px;text-align:right}.room-nav{grid-template-columns:repeat(2,1fr)}.scene{min-height:290px}.bottom-card{display:block}.bottom-card .primary{margin-top:18px;width:100%}.foot{display:block}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="shell top">
+    <a class="brand" href="/" aria-label="SYScom, inicio">SYS<span>com</span></a>
+    <span class="status">Interactive concept · V1</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">SYScom Experience Lab</div>
+      <h1>Tu negocio, <span>en otra dimensión.</span></h1>
+      <p class="lead">Una demostración de cómo un showroom digital puede combinar exploración visual, información útil y asistencia conversacional en una sola experiencia.</p>
+      <div class="demo-note">Proyecto demostrativo · Propiedad y datos ficticios</div>
+    </section>
+
+    <section class="layout" aria-label="Demostración interactiva">
+      <div class="stage">
+        <div class="stage-head"><strong>NOVA Habitat · Residencia 01</strong><small id="roomCounter">01 / 04</small></div>
+        <div class="scene" id="scene" data-room="living" role="img" aria-label="Representación conceptual de un ambiente interior moderno">
+          <div class="architecture" aria-hidden="true"><div class="window"></div><div class="wall"></div><div class="floor"></div><div class="light"></div></div>
+          <div class="scene-label"><span>Explorá el espacio</span><strong id="roomTitle">Living principal</strong></div>
+        </div>
+        <div class="room-nav" aria-label="Seleccionar ambiente">
+          <button type="button" data-room="living" aria-pressed="true">Living</button>
+          <button type="button" data-room="cocina" aria-pressed="false">Cocina</button>
+          <button type="button" data-room="dormitorio" aria-pressed="false">Dormitorio</button>
+          <button type="button" data-room="jardin" aria-pressed="false">Jardín</button>
+        </div>
+      </div>
+
+      <aside class="side">
+        <section class="assistant" aria-labelledby="assistantTitle">
+          <div class="assistant-head">
+            <div class="avatar" aria-hidden="true">N</div>
+            <div><strong id="assistantTitle">NOVA · Guía virtual</strong><small>Simulación local disponible</small></div>
+          </div>
+          <div class="bubble" id="answer" role="status" aria-live="polite">Hola. Puedo orientarte sobre los ambientes y las características de esta residencia demostrativa. ¿Qué te gustaría conocer?</div>
+          <div class="suggestions" aria-label="Preguntas sugeridas">
+            <button type="button" data-question="¿Cuántos ambientes tiene?">Ambientes</button>
+            <button type="button" data-question="¿Qué superficie tiene?">Superficie</button>
+            <button type="button" data-question="¿Qué incluye el proyecto?">Características</button>
+          </div>
+          <form class="ask" id="askForm">
+            <label for="question" class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Escribí tu consulta</label>
+            <input id="question" name="question" type="text" maxlength="180" placeholder="Escribí una pregunta..." autocomplete="off">
+            <button type="submit">Enviar</button>
+          </form>
+          <p class="fine">Esta V1 usa respuestas de demostración predefinidas. No se conecta a un modelo de IA ni envía ni almacena consultas.</p>
+        </section>
+
+        <section class="details">
+          <h2>Ficha del proyecto</h2>
+          <p>Residencia ficticia creada para demostrar una experiencia comercial interactiva.</p>
+          <div class="facts">
+            <div class="fact"><strong>180 m²</strong><span>Superficie ficticia</span></div>
+            <div class="fact"><strong>4</strong><span>Ambientes demo</span></div>
+            <div class="fact"><strong>2</strong><span>Plantas demo</span></div>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="bottom">
+      <div class="bottom-card">
+        <div>
+          <h2>De una página estática a una experiencia.</h2>
+          <p>Este prototipo muestra el recorrido básico. Una implementación para una empresa real requeriría contenidos aprobados, un agente conectado a una fuente documental y un canal seguro para recibir consultas.</p>
+        </div>
+        <a class="primary" href="mailto:SOFIAGSECRETARIA@GMAIL.COM?subject=Consulta%20sobre%20SYScom%20Experience%20Lab" style="text-decoration:none;white-space:nowrap">Consultar el proyecto ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell foot">
+    <span>SYScom Experience Lab · Prototipo conceptual V1</span>
+    <span>Sin cookies propias · Sin captura de datos · Sin servicios externos</span>
+  </footer>
+
+  <script>
+    const rooms = {
+      living:{title:"Living principal",count:"01 / 04",description:"Un espacio social integrado con iluminación natural y visual abierta."},
+      cocina:{title:"Cocina integrada",count:"02 / 04",description:"Una cocina integrada al área social, pensada para mostrar materiales y distribución."},
+      dormitorio:{title:"Dormitorio",count:"03 / 04",description:"Un ambiente privado con una composición visual cálida y simple."},
+      jardin:{title:"Jardín",count:"04 / 04",description:"Un espacio exterior conceptual con conexión visual hacia el interior."}
+    };
+    const scene=document.getElementById("scene");
+    const roomTitle=document.getElementById("roomTitle");
+    const roomCounter=document.getElementById("roomCounter");
+    const answer=document.getElementById("answer");
+    const question=document.getElementById("question");
+    function selectRoom(key){
+      const room=rooms[key]; if(!room)return;
+      scene.dataset.room=key;
+      scene.setAttribute("aria-label","Representación conceptual: "+room.title);
+      roomTitle.textContent=room.title;
+      roomCounter.textContent=room.count;
+      document.querySelectorAll("[data-room]").forEach(button=>{
+        if(button.tagName==="BUTTON")button.setAttribute("aria-pressed",String(button.dataset.room===key));
+      });
+      answer.textContent=room.description;
+    }
+    document.querySelectorAll(".room-nav [data-room]").forEach(button=>{
+      button.addEventListener("click",()=>selectRoom(button.dataset.room));
+    });
+    function respond(raw){
+      const q=raw.trim().toLocaleLowerCase("es");
+      if(!q){answer.textContent="Escribí una pregunta para continuar.";return;}
+      if(/superficie|metros|m²|metraje/.test(q)) answer.textContent="La ficha ficticia indica una superficie total de 180 m².";
+      else if(/ambiente|habitaci|cuarto|dormitorio/.test(q)) answer.textContent="Esta demostración incluye living, cocina integrada, dormitorio y jardín. Son cuatro espacios de muestra.";
+      else if(/incluye|caracter|proyecto|material|distribuci/.test(q)) answer.textContent="El concepto muestra cuatro ambientes, dos plantas y una distribución integrada. Los materiales y especificaciones reales se cargarían desde la documentación de cada empresa.";
+      else if(/precio|valor|costo|presupuesto/.test(q)) answer.textContent="Esta propiedad es ficticia y no tiene precio. En una implementación real, el agente consultaría únicamente valores comerciales autorizados.";
+      else if(/hola|buenas|buenos días|buenas tardes/.test(q)) answer.textContent="¡Hola! Soy la guía virtual de esta demostración. Podés preguntarme por ambientes, superficie o características.";
+      else answer.textContent="Puedo responder consultas sobre superficie, ambientes, características y precio de demostración. Probá con una de esas preguntas.";
+      question.value="";
+    }
+    document.getElementById("askForm").addEventListener("submit",event=>{
+      event.preventDefault();respond(question.value);
+    });
+    document.querySelectorAll("[data-question]").forEach(button=>{
+      button.addEventListener("click",()=>respond(button.dataset.question));
+    });
+  </script>
+</body>
+</html>
